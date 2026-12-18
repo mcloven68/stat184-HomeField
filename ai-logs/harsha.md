@@ -5,9 +5,10 @@ sequentially and copy the entry template for additional conversations.
 
 ## Conversation 1 - Project outline and MLB data sources
 
-- Link: [Full conversation transcript](transcripts/harsha-conversation-1.md)
+- Link: [Full Claude conversation transcript](transcripts/harsha-claude-full-transcript.md)
+- Earlier transcript copy: [Claude conversation transcript](transcripts/harsha-conversation-1.md)
 - Tool: Claude
-- Date: 2026-12-03 to 2026-12-10 (transcript prepared 2026-12-18)
+- Date: 2026-12-03 to 2026-12-18
 - Group member(s) who used it: Harsha Seeram
 - What we asked for: A project outline, advice on ties, credible team-level
   MLB data sources, and help putting the data on the correct Git branch.
