@@ -17,6 +17,18 @@ sequentially and copy the entry template for additional conversations.
   analysis independently; tie guidance was not needed because MLB has no ties.
   Used the Git instructions to put the data on `Harsha-Branch`.
 
+## Conversation 2 - MLB CSV data check and Git help
+
+- Link: [Full Claude conversation transcript](transcripts/harsha-mlb-csv-data-check.md)
+- Tool: Claude
+- Date: 2026-12-10
+- Group member(s) who used it: Harsha Seeram
+- What we asked for: Check the 2026 MLB team data CSV for consistency and
+  explain how to put the file on the correct branch.
+- What we used, changed or rejected, and why: Used the CSV consistency check
+  and Git instructions to move the data to `Harsha-Branch`; no statistical
+  analysis or data-cleaning code was requested in this conversation.
+
 ## Conversation 3 - Clean MLB standings data
 
 - Link: Not available for this API session; no shareable transcript link was
