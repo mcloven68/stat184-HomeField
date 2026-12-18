@@ -34,8 +34,7 @@ sequentially and copy the entry template for additional conversations.
 
 ## Conversation 4 - MLB data source and commit
 
-- Link: Not available for this API session; no shareable transcript link was
-  provided by the environment.
+- Link: [Copilot conversation transcript](transcripts/harsha-copilot-commit-branch.md)
 - Tool: Copilot SDK in VS Code
 - Date: 2026-12-18
 - Group member(s) who used it: Harsha Seeram
