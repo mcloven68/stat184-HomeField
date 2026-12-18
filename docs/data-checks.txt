@@ -1,0 +1,96 @@
+# A tibble: 3 x 2
+  stage            games
+  <chr>            <int>
+1 Raw                380
+2 Selected columns   380
+3 Cleaned games      380
+# A tibble: 1 x 22
+   Date HomeTeam AwayTeam  FTHG  FTAG   FTR  HTHG  HTAG   HTR Referee    HS
+  <int>    <int>    <int> <int> <int> <int> <int> <int> <int>   <int> <int>
+1     0        0        0     0     0     0     0     0     0       0     0
+# i 11 more variables: AS <int>, HST <int>, AST <int>, HF <int>, AF <int>,
+#   HC <int>, AC <int>, HY <int>, AY <int>, HR <int>, AR <int>
+# A tibble: 3 x 2
+  check                 rows_flagged
+  <chr>                        <int>
+1 Missing result fields            0
+2 Duplicate fixtures               0
+3 Invalid games                    0
+            step rows
+1            raw  285
+2 regular season  272
+3      home site  265
+4      has score  265
+# A tibble: 5 x 2
+  step               rows
+  <chr>             <int>
+1 Raw team rows      2652
+2 Regular team rows  2462
+3 Home rows          1231
+4 Joined rows        1231
+5 Eligible games     1225
+# A tibble: 6 x 6
+    game_id game_date  venue_address_city home_team       away_team neutral_site
+      <dbl> <date>     <chr>              <chr>           <chr>     <lgl>       
+1 401810457 2026-01-18 London             Memphis Grizzl~ Orlando ~ TRUE        
+2 401810433 2026-01-15 Berlin             Orlando Magic   Memphis ~ TRUE        
+3 401809839 2025-12-16 Las Vegas          New York Knicks San Anto~ TRUE        
+4 401809837 2025-12-13 Las Vegas          Orlando Magic   New York~ TRUE        
+5 401809838 2025-12-13 Las Vegas          Oklahoma City ~ San Anto~ TRUE        
+6 401810002 2025-11-01 Mexico City        Detroit Pistons Dallas M~ TRUE        
+# A tibble: 6 x 3
+  sport check                           unmatched_teams
+  <chr> <chr>                                     <int>
+1 NFL   Home teams without away records               0
+2 NFL   Away teams without home records               0
+3 NBA   Home teams without away records               0
+4 NBA   Away teams without home records               0
+5 EPL   Home teams without away records               0
+6 EPL   Away teams without home records               0
+# A tibble: 9 x 3
+  sport stage               teams
+  <chr> <chr>               <int>
+1 NFL   Home summary           32
+2 NFL   Away summary           32
+3 NFL   Joined team summary    32
+4 NBA   Home summary           30
+5 NBA   Away summary           30
+6 NBA   Joined team summary    30
+7 EPL   Home summary           20
+8 EPL   Away summary           20
+9 EPL   Joined team summary    20
+# A tibble: 6 x 14
+  sport season team  home_games home_wins home_draws home_losses home_win_pct
+  <chr> <chr>  <chr>      <int>     <int>      <int>       <int>        <dbl>
+1 NFL   2025   DEN            9         8          0           1         88.9
+2 NFL   2025   JAX            8         7          0           1         87.5
+3 NFL   2025   LA             8         7          0           1         87.5
+4 NFL   2025   BUF            9         7          0           2         77.8
+5 NFL   2025   HOU            9         7          0           2         77.8
+6 NFL   2025   CHI            8         6          0           2         75  
+# i 6 more variables: away_games <int>, away_wins <int>, away_draws <int>,
+#   away_losses <int>, away_win_pct <dbl>, home_away_gap_pp <dbl>
+# A tibble: 6 x 24
+  sport    season game_id home_win away_win draw  game_date  home_team away_team
+  <chr>    <chr>  <chr>   <lgl>    <lgl>    <lgl> <date>     <chr>     <chr>    
+1 Premier~ 2025/~ EPL_20~ TRUE     FALSE    FALSE 2025-08-15 Liverpool Bournemo~
+2 Premier~ 2025/~ EPL_20~ FALSE    FALSE    TRUE  2025-08-16 Aston Vi~ Newcastle
+3 Premier~ 2025/~ EPL_20~ FALSE    FALSE    TRUE  2025-08-16 Brighton  Fulham   
+4 Premier~ 2025/~ EPL_20~ TRUE     FALSE    FALSE 2025-08-16 Sunderla~ West Ham 
+5 Premier~ 2025/~ EPL_20~ TRUE     FALSE    FALSE 2025-08-16 Tottenham Burnley  
+6 Premier~ 2025/~ EPL_20~ FALSE    TRUE     FALSE 2025-08-16 Wolves    Man City 
+# i 15 more variables: home_score <dbl>, away_score <dbl>, result <chr>,
+#   home_shots <dbl>, away_shots <dbl>, home_shots_on_target <dbl>,
+#   away_shots_on_target <dbl>, home_fouls <dbl>, away_fouls <dbl>,
+#   home_corners <dbl>, away_corners <dbl>, home_yellow_cards <dbl>,
+#   away_yellow_cards <dbl>, home_red_cards <dbl>, away_red_cards <dbl>
+     sport     season    game_id  game_date  home_team  away_team home_score 
+         0          0          0          0          0          0          0 
+away_score   home_win   away_win       draw 
+         0          0          0          0 
+       sport       season season_label      game_id    game_date    home_team 
+           0            0            0            0            0            0 
+   away_team   home_score   away_score     home_win     away_win         draw 
+           0            0            0            0            0            0 
+  point_diff 
+           0 

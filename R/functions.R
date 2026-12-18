@@ -164,3 +164,25 @@ summarise_home_records <- function(games_clean) {
     join_row_counts = join_row_counts
   )
 }
+
+parse_count <- function(values, column) {
+  parsed <- suppressWarnings(as.numeric(values))
+  if (anyNA(parsed) || any(!is.finite(parsed)) ||
+      any(parsed < 0) || any(parsed != floor(parsed))) {
+    stop("Column ", column, " must contain non-negative whole-number counts")
+  }
+  as.integer(parsed)
+}
+
+parse_record <- function(values, column) {
+  values <- trimws(values)
+  valid <- !is.na(values) & grepl("^[0-9]+-[0-9]+$", values)
+  if (any(!valid)) {
+    stop("Column ", column, " must contain W-L records such as 55-26")
+  }
+  parts <- do.call(rbind, strsplit(values, "-", fixed = TRUE))
+  data.frame(
+    wins = parse_count(parts[, 1], paste0(column, " wins")),
+    losses = parse_count(parts[, 2], paste0(column, " losses"))
+  )
+}

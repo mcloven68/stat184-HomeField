@@ -60,3 +60,67 @@ or fulfillment of the rubric's repeated-use requirement in the final report.
 - Group member(s) who used it:
 - What we asked for:
 - What we used, changed or rejected, and why:
+
+
+Follow-up (2026-12-17): Approved team/league home win comparisons, all-game
+binomial confidence intervals, and decisive-game one-sided home/away tests
+with Holm adjustment. Codex implemented shared team-level combination,
+aligned provisional MLB records, analysis, exported figures and a report.
+MLB exact source/season and all redistribution terms remain pending.
+Conversation share link or full transcript is still required. No causal
+venue effect is established by these observational calculations.
+
+Verification: Quarto executed the full pipeline and rendered HTML/Word;
+standalone figures were visually inspected. Outcome totals, intervals and
+Holm adjustments were checked. Initial Word layouts exceeded three pages;
+the report was shortened. A hidden Word PDF-export check stalled and locked
+report.docx; automatic approval rejected terminating that process without
+proof that unsaved work was safe. Latest Word output is report-review.docx.
+Final pagination and replacement of the older report.docx remain pending.
+
+Follow-up: Asked Codex to improve report readability, Word table borders,
+wrapping, figure sizes/titles, and statistical interpretation. Corrected
+missing table style in Word reference and added HTML table styling.
+Newest review file is report-polished.docx. MLB remains provisional; page
+limit requires final review and is not claimed satisfied.
+
+Follow-up: Requested explicit Research question and Final result sections.
+Codex added the question, defined the denominator, and summarized observed
+league ranking separately from statistical home/away evidence. MLB remains
+provisional; no causal or formal between-sport difference claim is made.
+
+
+Follow-up: Requested a full rubric-led report revision using supplied detailed
+instructions. Codex reread the final PDF, restored the nine section order,
+added visible operations/checks/tests, a statistical table, expanded data
+and AI disclosures, and a compact extreme-team figure while retaining the
+complete comparison. It identified nested Word layout-table styling as a
+rendering issue and added a standard-library Python post-render repair.
+HTML screenshots showed proper tables and no horizontal overflow; Word
+read-only inspection found three data tables and five pages. Full Word-page
+visual inspection was unavailable; the older report.docx remains locked.
+Analysis results matched the previous CSV byte-for-byte. Source/terms and
+AI transcript gaps remain. No automatic commit or push was authorized.
+
+Follow-up: Requested return to the simpler report-updated style. Codex
+shortened prose and code examples, retained the explicit question/final
+result, two core tables, three compact figures and essential methods/checks.
+Removed Word TOC to match the preferred earlier draft (HTML TOC retained).
+Source/AI gaps and final page count still require review. No results changed.
+
+Final simple-draft check: Word reports three pages after tightening spacing
+without reducing the body text size. Two tables and three figures remain;
+analysis-results CSV is unchanged. Latest output: report-simple.docx.
+
+Follow-up: Requested a repository-wide organization/duplicate cleanup. Codex
+compared file hashes and MLB records, retained the unchanged canonical raw
+MLB input, removed redundant copies/obsolete drafts/stale screenshots,
+consolidated documentation, and removed duplicated NBA season aggregation.
+The older report.docx remains locked and was not terminated or removed.
+
+Follow-up: Authorized fixes except group source/AI/contribution work.
+Updated canonical report, raw preview/join evidence, encoding and missingness
+explanations. Audited six NBA exclusions against saved schedule, added
+validation/export. Re-rendered outputs and preserved statistical results.
+Canonical Word now exists; added evidence gives four pages, still pending
+length resolution. No commits/pushes or teammates' log edits performed.

@@ -1,0 +1,6 @@
+project:
+  type: default
+  render:
+    - report.qmd
+  post-render:
+    - python scripts/style_word.py

@@ -1,0 +1,7 @@
+body {background:white;color:#262626;font-family:Georgia,serif;line-height:1.35;}
+#quarto-content {max-width:1000px;margin:auto;} h1,h2,h3 {color:#17324D;}
+h1 {font-size:1.45rem;margin-top:1.2rem;} .title {font-size:1.9rem;}
+.subtitle {color:#287A9F;} table {width:100%;border-collapse:collapse;font-size:.88rem;}
+th,td {padding:.35rem .5rem;border-bottom:1px solid #d3dbe0;vertical-align:top;}
+th {background:#eaf0f4 !important;font-weight:600;} pre {background:#f4f5f6;font-size:.8rem;white-space:pre-wrap;overflow-wrap:anywhere;}
+img {max-width:100%;height:auto;} .figure-caption {font-size:.85rem;color:#4d5963;}

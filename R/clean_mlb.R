@@ -2,7 +2,7 @@
 # Cleans the supplied team-level MLB standings and home/away records.
 # This input is not game-level data and is not suitable for game-ID checks.
 
-input_path <- "data/mlb_standings_2026.csv"
+input_path <- "data/raw/mlb_standings_2026.csv"
 output_path <- "data/clean/mlb_standings_2026_clean.csv"
 
 if (!file.exists(input_path)) {
@@ -21,47 +21,26 @@ if (length(missing_columns) > 0) {
   stop("Missing required columns: ", paste(missing_columns, collapse = ", "))
 }
 
-mlb_raw <- mlb_raw[required_columns]
-mlb_raw$team <- trimws(mlb_raw$team)
-if (anyNA(mlb_raw$team) || any(!nzchar(mlb_raw$team))) {
+mlb_selected <- mlb_raw[required_columns]
+mlb_selected$team <- trimws(mlb_selected$team)
+if (anyNA(mlb_selected$team) || any(!nzchar(mlb_selected$team))) {
   stop("Team names must be present and non-empty")
 }
-if (anyDuplicated(mlb_raw$team)) {
+if (anyDuplicated(mlb_selected$team)) {
   stop("Input contains duplicate team names")
 }
 
-parse_count <- function(values, column) {
-  parsed <- suppressWarnings(as.numeric(values))
-  if (anyNA(parsed) || any(!is.finite(parsed)) ||
-      any(parsed < 0) || any(parsed != floor(parsed))) {
-    stop("Column ", column, " must contain non-negative whole-number counts")
-  }
-  as.integer(parsed)
-}
 
-parse_record <- function(values, column) {
-  values <- trimws(values)
-  valid <- !is.na(values) & grepl("^[0-9]+-[0-9]+$", values)
-  if (any(!valid)) {
-    stop("Column ", column, " must contain W-L records such as 55-26")
-  }
-  parts <- do.call(rbind, strsplit(values, "-", fixed = TRUE))
-  data.frame(
-    wins = parse_count(parts[, 1], paste0(column, " wins")),
-    losses = parse_count(parts[, 2], paste0(column, " losses"))
-  )
-}
-
-wins <- parse_count(mlb_raw$w, "w")
-losses <- parse_count(mlb_raw$l, "l")
-winning_percentage <- suppressWarnings(as.numeric(mlb_raw$pct))
+wins <- parse_count(mlb_selected$w, "w")
+losses <- parse_count(mlb_selected$l, "l")
+winning_percentage <- suppressWarnings(as.numeric(mlb_selected$pct))
 if (anyNA(winning_percentage) || any(!is.finite(winning_percentage)) ||
     any(winning_percentage < 0 | winning_percentage > 1)) {
   stop("Column pct must contain numeric percentages between 0 and 1")
 }
 
-home_record <- parse_record(mlb_raw$home, "home")
-away_record <- parse_record(mlb_raw$away, "away")
+home_record <- parse_record(mlb_selected$home, "home")
+away_record <- parse_record(mlb_selected$away, "away")
 games_played <- wins + losses
 home_games <- home_record$wins + home_record$losses
 away_games <- away_record$wins + away_record$losses
@@ -81,8 +60,8 @@ if (any(round(wins / games_played, 3) != round(winning_percentage, 3))) {
 }
 
 mlb_standings_clean <- data.frame(
-  season = rep(2026L, nrow(mlb_raw)),
-  team = mlb_raw$team,
+  season = rep(2026L, nrow(mlb_selected)),
+  team = mlb_selected$team,
   games_played = games_played,
   wins = wins,
   losses = losses,

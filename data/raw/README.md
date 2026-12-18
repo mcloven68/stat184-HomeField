@@ -1,12 +1,13 @@
-# Original data and provenance
+# Saved original inputs
 
-Keep original data unchanged. Record source limitations, including unknown
-provider or terms. Avoid committing any file over 50 MB without discussing
-options with the instructor.
+| File | Season and unit | Source status |
+|---|---|---|
+| premier_league_2025_26.csv | 2025/26, match | https://datahub.io/football/english-premier-league ; page lists ODC-PDDL; downloaded by Ryan, exact retrieval date pending |
+| nfl_schedules_2025.csv | 2025, game | nflreadr load_schedules(2025), acquisition code R/download_nfl.R; retrieval/underlying data terms pending |
+| nba_team_box_2026.csv | 2025/26, team-game | Proposed hoopR/ESPN provider; exact acquisition code, retrieval and terms pending |
+| nba_schedule_2026.csv | 2025/26, game | Schedule with neutral-site flag; exact acquisition code, retrieval and terms pending |
+| mlb_standings_2026.csv | Reported 2026, team | Harsha reports MLB.com; exact URL, season verification, retrieval, collection method and terms pending |
 
-| Filename and sport | Season / row meaning | Source and retrieval | Terms / limitations |
-|---|---|---|---|
-| `data/mlb_standings_2026.csv`, MLB | 2026 in filename; one team per row | Supplied directly to the project; original provider and retrieval details were not included | Redistribution terms and exact season/source could not be independently verified. Columns are team, overall wins/losses/percentage, and home/away W-L records. |
-
-If acquisition code is needed, retain it in `R/` separately from report-time
-processing. The report should read the saved copy without network access.
+MLB is provisional. The canonical original is mlb_standings_2026.csv in this
+folder. It is unchanged from the supplied input. Duplicate copies elsewhere
+were removed after byte/record comparisons; this does not verify provenance.

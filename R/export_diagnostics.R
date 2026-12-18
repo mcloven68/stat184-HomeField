@@ -1,0 +1,20 @@
+# Saves reproducible inspection evidence and package references
+capture.output({
+  print(prem_row_counts)
+  print(prem_missing_values)
+  print(prem_validation_counts)
+  print(nfl_row_counts)
+  print(nba_row_counts)
+  print(nba_excluded_games)
+  print(join_checks)
+  print(join_row_counts)
+  print(head(team_summary))
+  print(head(games_premier_league))
+  print(colSums(is.na(games_nfl)))
+  print(colSums(is.na(nba_games)))
+}, file = "docs/data-checks.txt")
+capture.output({
+  print(citation())
+  print(citation("tidyverse"))
+  print(citation("knitr"))
+}, file = "docs/package-references.txt")

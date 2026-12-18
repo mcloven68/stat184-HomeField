@@ -8,3 +8,7 @@
 Thumbs.db
 .Renviron
 # Keep report.html, report.docx, and report assets tracked.
+
+**/*.quarto_ipynb
+
+/.quarto/

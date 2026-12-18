@@ -1,43 +1,59 @@
-# Owner Aman Agrawal, analysis Ryan Loven
-# Plan only. No code yet.
+# Owner: Aman Agrawal; analysis: Ryan Loven
+# Run all cleaning scripts and load functions.R before this script.
 
-# Step 1 Shared columns
-# Each games table keeps these columns in this order
-# sport, season, game_id, game_date, home_team, away_team,
-# home_score, away_score, home_win, away_win, draw
-# season is text, game_date is a date, win columns are TRUE or FALSE
+# Calls the same function on each game-level sport, keeping draws in counts
+nfl_summaries <- summarise_home_records(games_nfl)
+nba_summaries <- summarise_home_records(nba_games)
+prem_summaries <- summarise_home_records(games_premier_league)
 
-# Step 2 Stack the games
-# Make all_games with bind_rows() from games_nfl, games_premier_league,
-# games_nba and games_mlb
-# Check column types match and count rows for each sport
+# Converts the provisional MLB standings to the same team-level columns
+# No individual baseball games are invented from team totals.
+mlb_team_summary <- mlb_standings_clean |>
+  transmute(
+    sport = "MLB", season = as.character(season), team,
+    home_games, home_wins, home_draws = 0L, home_losses,
+    home_win_pct = 100 * home_wins / home_games,
+    away_games, away_wins, away_draws = 0L, away_losses,
+    away_win_pct = 100 * away_wins / away_games,
+    home_away_gap_pp = home_win_pct - away_win_pct
+  )
 
-# Step 3 Home summary
-# Group all_games by sport, season and home_team
-# Use the shared function from functions.R
-# Keep games, home wins, ties and home win percent
-# Ties stay in the games count
+# Stacks team summaries rather than mixing game rows with standings rows
+team_summary <- bind_rows(
+  nfl_summaries$team_summary, nba_summaries$team_summary,
+  prem_summaries$team_summary, mlb_team_summary
+)
+stopifnot(!anyDuplicated(team_summary[c("sport", "season", "team")]))
 
-# Step 4 Away summary
-# Same as the home summary but group by away_team
-# Keep games, away wins, ties and away win percent
-# Name the team column team in both summaries
+# Adds records from home teams only so each game counts once at league level
+league_summary <- team_summary |>
+  group_by(sport, season) |>
+  summarise(
+    teams = n(), games = sum(home_games), home_wins = sum(home_wins),
+    draws = sum(home_draws), away_wins = sum(home_losses),
+    home_win_pct = 100 * home_wins / games,
+    away_win_pct = 100 * away_wins / games,
+    draw_pct = 100 * draws / games,
+    .groups = "drop"
+  )
+# Team distribution statistics use team percentages, not the league total.
+team_statistics <- team_summary |>
+  group_by(sport) |>
+  summarise(median_pct = median(home_win_pct),
+            iqr_pct = IQR(home_win_pct), .groups = "drop")
+league_summary <- league_summary |>
+  left_join(team_statistics, by = "sport")
+stopifnot(nrow(league_summary) == 4)
 
-# Step 5 Join
-# Join home and away summaries by sport, season and team
-# This gives one row per team to compare home and away results
-
-# Step 6 Check the join
-# No repeat sport, season and team rows in either summary
-# anti_join() should give 0 unmatched teams
-# Row count of the joined table should equal the number of teams
-# Record row counts before and after the join
-
-# Step 7 League summary
-# Group all_games by sport
-# Add up games, home wins, ties and home win percent
-# Use total wins over total games, not an average of team percents
-
-# Step 8 Team types
-# Define team types only after the group agrees on the rules
-# Do not pick cutoffs after looking at the results
+# Keeps all home-away join diagnostics available for the report
+join_checks <- bind_rows(
+  NFL = nfl_summaries$join_checks, NBA = nba_summaries$join_checks,
+  EPL = prem_summaries$join_checks, .id = "sport"
+)
+join_row_counts <- bind_rows(
+  NFL = nfl_summaries$join_row_counts,
+  NBA = nba_summaries$join_row_counts,
+  EPL = prem_summaries$join_row_counts, .id = "sport"
+)
+write_csv(team_summary, "data/clean/team_summary.csv")
+write_csv(league_summary, "data/clean/league_summary.csv")

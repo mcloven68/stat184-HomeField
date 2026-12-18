@@ -11,7 +11,7 @@ nfl_row_counts <- data.frame(
 )
 
 # Add the game results and keep the columns we need
-games_nfl <- nfl_scored %>%
+games_nfl <- nfl_scored |>
   mutate(
     sport = "NFL",
     season = as.character(season),
@@ -19,7 +19,7 @@ games_nfl <- nfl_scored %>%
     home_win = home_score > away_score,
     away_win = away_score > home_score,
     draw = home_score == away_score
-  ) %>%
+  ) |>
   select(
     sport, season, game_id, game_date, home_team, away_team,
     home_score, away_score, home_win, away_win, draw
@@ -27,3 +27,11 @@ games_nfl <- nfl_scored %>%
 
 # Check for duplicate games
 sum(duplicated(games_nfl$game_id))
+# Stops before summarizing if saved results are missing or duplicated
+stopifnot(
+  nrow(problems(nfl)) == 0,
+  !anyDuplicated(games_nfl$game_id),
+  !anyNA(games_nfl),
+  all(games_nfl$home_score >= 0),
+  all(games_nfl$away_score >= 0)
+)

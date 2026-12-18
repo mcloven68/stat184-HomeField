@@ -1,13 +1,15 @@
 ---
-title: "Home Field: Comparing Home Team Win Percentages"
+title: "Home Field: Comparing Home Win Percentages"
 author: "Aman Agrawal, Ryan Loven, Blake Gray, Harsha Seeram"
 date: today
 format:
   html:
     toc: true
     embed-resources: true
+    css: docs/report.css
   docx:
-    toc: true
+    toc: false
+    reference-doc: docs/report-style.docx
 execute:
   echo: true
   warning: false
@@ -19,211 +21,191 @@ execute:
 library(tidyverse)
 library(knitr)
 source("R/functions.R")
+source("R/run_pipeline.R")
+source("R/report_tables.R")
 ```
-
-> Planning scaffold: no data, statistical results, or findings have been
-> generated. Replace TODO prompts as the group completes the work.
 
 # Introduction
 
-How does home team win percentage vary across teams in the NFL, Premier
-League, NBA, and MLB during the 2025/2026 study period? Which types of teams
-win most often at home, and how do league percentages compare?
-
-We define home win percentage as home wins divided by all completed home
-games, multiplied by 100. Draws and ties remain in the denominator. Their
-frequency and effect on cross-sport comparisons are part of our analysis.
-
-TODO: Explain why this question matters, record expectations before testing,
-and briefly describe the approach. Confirm each league's exact season and
-whether the analysis covers regular-season games only. Clarify any
-fan-attendance language before making claims.
+**Question:** How did home win percentages vary among teams and across the
+NFL, NBA, Premier League and MLB, and were teams more likely to win at home
+than away? We expected a home winning edge. We compare summaries and graphs, then
+test home versus away wins; results describe association, not causation.
 
 # Data
 
-TODO: Cite each source and original provider; describe collection/retrieval,
-coverage, terms, exact season, and who or what is missing. Standardized game
-data will contain one row per eligible game; team summaries will contain one
-row per team within a league and season. Explain both units of observation.
+Periods/sources: NFL 2025 (Aman's nflreadr download), NBA 2025/26
+(supplied hoopR/ESPN-attributed files), EPL 2025/26 (Ryan's DataHub CSV),
+and reported MLB 2026 standings. **MLB's exact source/season is unverified;
+its findings remain provisional.** Acquisition details and terms remain pending in the source notes.
 
-```{r}
-#| label: load-data
-# TODO: Read unchanged local files from data/raw/ using relative paths.
-# Keep distinct objects for raw data and cleaned data.
-```
-
-```{r}
-#| label: inspect-raw-data
-# TODO: Show glimpse() or head() and inspect missing values and game IDs.
-# Report raw row and column counts with inline R in the prose below.
-```
-
-TODO: Replace data-derived counts in prose with inline R expressions once
-the corresponding objects exist. Do not type results manually.
+Raw dimensions (rows by columns): NFL `r nrow(nfl)` by `r ncol(nfl)`;
+NBA box `r nrow(nba_box_raw)` by `r ncol(nba_box_raw)` and schedule
+`r nrow(nba_schedule_raw)` by `r ncol(nba_schedule_raw)`; EPL
+`r nrow(prem_raw)` by `r ncol(prem_raw)`; MLB
+`r nrow(mlb_raw)` by `r ncol(mlb_raw)`. Rows represent team-games (NBA box), games (NFL/EPL/schedule), or teams
+(MLB). @tbl-variables defines measures; home percentages include draws.
 
 ```{r}
 #| label: tbl-variables
-#| tbl-cap: "Definitions of the variables used in the analysis."
-# TODO: Build a variable dictionary and display it with knitr::kable().
-# Include name, type, units, and meaning for all variables actually used.
-# Candidates: sport, season, game_id, game_date, home_team, away_team,
-# home_score, away_score, home_win, and the agreed team-type variables.
+#| tbl-cap: "Variables used in the analysis."
+kable(variable_table, format = "pipe", align = "llll")
 ```
 
-TODO: Refer to @tbl-variables in the final text and explain the important
-definitions, including different score units across sports.
+Raw EPL preview:
+
+```{r}
+#| label: raw-preview
+head(prem_raw |> select(Date, HomeTeam, FTR), 1)
+```
 
 # Wrangling
 
-TODO: Describe each step in a sentence immediately before its code. Inspect
-missingness first, explain each exclusion, and show row counts before and
-after every filter and join. Distinguish draws from unfinished games.
+We filter regular-season NBA home rows to avoid double counting, rename
+fields and derive outcomes:
 
 ```{r}
-#| label: clean-nfl
-# TODO: Implement and source R/clean_nfl.R; show the checks here.
+#| label: wrangle-example
+nba_home_check <- nba_box_raw |>
+  filter(season_type == 2, team_id %in% 1:30,
+         opponent_team_id %in% 1:30, team_home_away == "home")
+prem_check <- prem_selected |>
+  mutate(home_win = result == "H", draw = result == "D")
 ```
 
+NBA counts: `r nrow(nba_box_raw)` raw, then `r nrow(nba_regular)` regular
+team rows, then `r nrow(nba_home_rows)` home rows, then `r nrow(nba_joined)` after
+schedule join, then `r nrow(nba_games)` after exclusions. NFL:
+`r nrow(nfl)` raw, then `r nrow(nfl_regular)` regular, then `r nrow(nfl_home)`
+home-site, then `r nrow(nfl_scored)` scored. EPL retains all
+`r nrow(prem_raw)` games; MLB retains `r nrow(mlb_raw)` teams.
+NFL/NBA exclude neutral venues; MLB cannot identify them. Retained NBA games are completed. The `r nrow(nba_excluded_games)` NBA exclusions are neutral-site, including Las Vegas.
+NFL drops missing final scores (`r nrow(nfl_home) - nrow(nfl_scored)` here);
+NBA/EPL/MLB stop on missing required results rather than imputing them.
+Retained NFL/NBA fields have `r sum(is.na(games_nfl)) + sum(is.na(nba_games))`
+missing values; EPL flags `r sum(prem_validation_counts$rows_flagged)`
+invalid/missing/duplicate results. MLB invalid records stop processing.
+
+Our function summarizes outcomes, then joins home/away records. Example:
+
 ```{r}
-#| label: clean-premier-league
-# TODO: Implement and source R/clean_premier_league.R; retain draws.
+#| label: summarize-and-check
+nfl_check <- summarise_home_records(games_nfl)
+prem_summary_check <- summarise_home_records(games_premier_league)
+prem_join_check <- left_join(prem_summary_check$home_summary,
+  prem_summary_check$away_summary, by = c("sport", "season", "team"))
 ```
 
-```{r}
-#| label: clean-nba
-# TODO: Implement and source R/clean_nba.R; count each game once.
-```
-
-The supplied MLB table has one row per team, not one row per game. The
-cleaning script parses the overall and home/away records into numeric counts,
-checks that the totals agree, and calculates home and away winning percentages.
+Home/away/joined team counts are NFL
+`r paste(nfl_summaries$join_row_counts$teams, collapse = "/")`, NBA
+`r paste(nba_summaries$join_row_counts$teams, collapse = "/")`, EPL
+`r paste(prem_summaries$join_row_counts$teams, collapse = "/")`, with
+`r sum(join_checks$unmatched_teams)` unmatched teams. We stack aligned team summaries, producing `r nrow(team_summary)` rows and
+`r ncol(team_summary)` columns. Cleaned preview:
 
 ```{r}
-#| label: clean-mlb
-source("R/clean_mlb.R")
-head(mlb_standings_clean)
-```
-
-TODO: Explain at least three wrangling steps such as filter(), mutate(),
-and group_by()/summarise(). Define the shared summary function in
-R/functions.R and explain its inputs and outputs.
-
-```{r}
-#| label: use-summary-function
-# TODO: Call the shared summary function for at least two sports.
-# Its denominator must include every eligible completed game, including ties.
-```
-
-TODO: Explain why tables are stacked and why a separate meaningful join is
-needed. One planned join combines home and away summaries by sport, season,
-and team, supporting team comparisons. Check key uniqueness and unmatched
-keys, and verify that the join does not duplicate team rows.
-
-```{r}
-#| label: combine-and-join
-# TODO: Implement and source R/combine_data.R; show row-count checks.
-```
-
-```{r}
-#| label: inspect-clean-data
-# TODO: Show glimpse() or head() of cleaned games and joined team summaries.
-# Summarize removed/missing rows and explain decisions in the text.
+#| label: cleaned-preview
+head(team_summary |> select(sport, team, home_games, home_wins), 1)
 ```
 
 # Exploring
 
+@tbl-summary separates the league rate (total home wins / total home games)
+from the median/IQR across teams. pp means percentage points; MLB* is provisional.
+
 ```{r}
 #| label: tbl-summary
-#| tbl-cap: "Game counts, outcomes, and team home win percentages by sport."
-# TODO: Use knitr::kable() for a rounded, clearly labeled summary table.
-# Include league games/wins/draws and center/spread of team percentages.
-# League win percentage uses total wins / total games, not an unweighted
-# mean of team percentages when teams have unequal game counts.
+#| tbl-cap: "League rates and team-rate center/spread."
+kable(summary_display, digits = 1, format = "pipe",
+      align = c("l", rep("r", 5)))
 ```
 
-TODO: Refer to @tbl-summary and explain the counts, center, and spread with
-inline R values. Identify unequal game counts and draw frequencies.
+@fig-distribution shows discrete, uneven distributions: NFL/NBA have broader
+team IQRs than MLB. Shorter schedules make individual wins move team rates
+more. We retain legitimate extremes rather than treating them as errors.
 
 ```{r}
 #| label: fig-distribution
-#| fig-cap: "Distribution of team home win percentages within each sport."
-#| fig-alt: "Pending data: planned separate distributions of team home win percentages for each league."
-# TODO: Plot distributions of team home win percentages by sport.
-# Select a suitable histogram or boxplot; label percentages clearly.
+#| fig-cap: "Team-rate distributions. Sources: saved league inputs; MLB provisional."
+#| fig-alt: "Boxplots and individual points compare team home win percentages across the four leagues."
+#| fig-width: 7
+#| fig-height: 1.8
+distribution_plot
 ```
-
-TODO: Describe @fig-distribution in one to three sentences: shape, center,
-spread, and unusual values. Check whether small samples explain extremes;
-do not drop unusual teams just because their results are extreme.
 
 # Analysis
 
-TODO: Prespecify the confirmatory question before running tests. Possible
-questions concern differences in home win percentages across leagues or
-agreed team types. Record the final question here.
-
-TODO: State null and alternative hypotheses if using a test; justify the
-method, sample sizes, and assumptions. Account for draws when choosing a
-benchmark: 50% is not automatically a no-home-advantage baseline. Discuss
-repeated appearances of teams/opponents and limitations of independence.
+H0: home and away wins are equally likely; H1: home wins are more likely.
+One-sided binomial tests use **decisive games**; 95% intervals estimate
+all-game home win probability. Holm adjusts four tests. Repeated teams
+challenge independence; no normality assumption is needed.
 
 ```{r}
-#| label: confirmatory-analysis
-# TODO: Compute the chosen estimate, confidence interval, and test if used.
-# Do not select team-type thresholds based on whichever produces significance.
-# If making multiple comparisons, explain how they are handled.
+#| label: test-example
+league <- analysis_results |> filter(sport == "Premier League")
+test <- binom.test(league$home_wins, league$decisive_games,
+                   p = 0.5, alternative = "greater")
 ```
 
-TODO: Use inline R for estimates, intervals, and p-values; interpret the
-result in plain words. A high home win percentage may reflect team strength.
-Observational comparisons do not establish that fans caused the difference.
+Decisive n: `r paste(paste(analysis_results$sport, analysis_results$decisive_games), collapse = "; ")`.
+Holm p: `r paste(paste(analysis_results$sport, ifelse(analysis_results$p_holm < 0.001, "<0.001", sprintf("%.3f", analysis_results$p_holm))), collapse = "; ")`.
+NBA/EPL meet the 0.05 threshold; NFL is inconclusive. MLB meets it
+provisionally. EPL can be below 50% yet have more home wins because draws occupy
+`r round(league$draw_pct, 1)`% of all games. Intervals appear in @fig-leagues;
+we have not tested differences between sports.
 
 # Graphics
 
-```{r}
-#| label: fig-league-comparison
-#| fig-cap: "Home team win percentages across leagues, retaining draws and ties."
-#| fig-alt: "Pending data: planned comparison of league home win percentages, with completed game counts and draw context."
-# TODO: Compare league home win percentages; include uncertainty if justified.
-# Provide game counts and draw context; use readable percentage axes.
-```
-
-TODO: Refer to @fig-league-comparison and explain what readers should notice
-in one to three sentences. Include source information in the caption.
+@fig-teams selects the lowest/highest team per league, breaking ties
+alphabetically; the [complete chart](figures/team_home_win_percentages.png)
+is retained separately. Team quality and schedules also influence these extremes.
 
 ```{r}
-#| label: fig-team-types
-#| fig-cap: "Planned narrative comparison of home win percentages by team type; source to be added."
-#| fig-alt: "Pending definitions and data: planned comparison of home win percentages for agreed team types within each sport."
-# TODO: Make a narrative figure after defining team types and examining data.
-# Use a finding-based title, annotation/highlight, and source in the caption.
-# Use accessible colors and a legend if color or shape carries meaning.
+#| label: fig-teams
+#| fig-cap: "Selected lowest/highest home rates. Sources: saved inputs; MLB provisional."
+#| fig-alt: "One lowest and highest home-rate team per league, selected with alphabetical tie-breaking."
+#| fig-width: 7
+#| fig-height: 2.2
+team_compact_plot
 ```
 
-TODO: Refer to @fig-team-types and state its supported finding in one to
-three sentences. Replace all placeholder alt text with actual descriptions.
+@fig-leagues highlights NBA's highest observed rate. Intervals concern underlying probabilities, not team ranges.
+The ranking is descriptive, not a between-sport test.
+
+```{r}
+#| label: fig-leagues
+#| fig-cap: "League home rates with exact 95% intervals. Sources: saved inputs; MLB provisional."
+#| fig-alt: "NBA has the highest observed home win rate; MLB is marked provisional."
+#| fig-width: 7
+#| fig-height: 1.9
+league_plot
+```
 
 # Conclusion
 
-TODO: Answer the questions directly with inline R results and uncertainty.
-Discuss at least two limitations (for example draws, season comparability,
-team strength/schedules, and repeated team observations). State one next
-step with more time or data. Do not invent findings to fill this section.
+**Final result:** NBA had the highest observed home win percentage
+(`r round(analysis_results$home_win_pct[analysis_results$sport == "NBA"], 1)`%),
+followed by NFL (`r round(analysis_results$home_win_pct[analysis_results$sport == "NFL"], 1)`%),
+provisional MLB (`r round(analysis_results$home_win_pct[analysis_results$sport == "MLB"], 1)`%)
+and EPL (`r round(analysis_results$home_win_pct[analysis_results$sport == "Premier League"], 1)`%).
+Team rates vary widely. NBA/EPL show adjusted home-winning evidence;
+NFL is inconclusive and MLB remains provisional. Draws help explain EPL's
+lower rate. Schedules, repeated teams, venue coverage and MLB provenance
+limit confidence. Next we would verify MLB and examine opponent strength.
+We cannot conclude that playing at home caused these differences.
 
 # AI Use
 
-Codex helped plan and create this repository scaffold following group-member
-instructions. The group remains responsible for checking code, methods, and
-interpretations. See [the AI use log index](ai-log.md), which links to each
-member's individual conversation log.
-
-TODO: Update this summary as work proceeds and supply all conversation links
-or prompt/response records in the log and README.
+Ryan used Codex for code/report work; Aman's log records Claude Code NFL
+assistance; Harsha's records Claude planning/Copilot SDK cleaning. Blake's
+disclosure is pending. Full conversations must be added to [ai-logs](ai-logs/).
 
 # References
 
-TODO: Cite the final selected data sources, adapted code, and main R packages
-in a consistent style. Obtain package citations with citation() outside the
-report or in a labeled chunk if appropriate. Add the required Retrosheet
-notice from its source after checking the terms. Candidate source links are
-in README.md; they are not yet verified final citations.
+DataHub/Football-Data.co.uk, *EPL results* (<https://datahub.io/football/english-premier-league>);
+nflverse, *nflreadr schedules* (<https://nflreadr.nflverse.com/>);
+SportsDataverse, *hoopR*, proposed NBA source (<https://hoopr.sportsdataverse.org/>);
+MLB, reported standings (URL/season pending). R Core Team (2026), *R*;
+Wickham et al. (2019), *Welcome to the tidyverse*, JOSS 4(43), 1686;
+Xie (2026), *knitr*. Full package citations and unresolved source/terms details
+are in the repository documentation; adapted-code sources need confirmation.
