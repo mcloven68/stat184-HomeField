@@ -39,15 +39,21 @@ Actual file-level provenance and pending verification are recorded in
   terms/retrieval date pending.
 - NBA: proposed hoopR/ESPN box and schedule inputs; original acquisition code,
   retrieval details and underlying data terms pending.
-- MLB: Harsha reports MLB.com; exact URL, season and terms pending.
+- MLB analysis input: the supplied team-level CSV, reported as MLB.com data;
+  exact URL, season and terms pending.
+- MLB supplementary input: the official Stats API JSON snapshot. Its URL,
+  retrieval date, and stated copyright notice are recorded in
+  [data/raw/README.md](data/raw/README.md); it is not used in the analysis.
 
 Do not represent these unresolved terms or MLB provenance as verified.
 The unchanged canonical MLB input is data/raw/mlb_standings_2026.csv.
 
 ## Run and view
 
-Open stat184-HomeField.Rproj. Install R/Quarto, tidyverse and knitr, and
-Python 3 outside the report. Render from a fresh session using saved inputs:
+Open `stat184-HomeField.Rproj` in RStudio or Posit Cloud. Install R, Quarto,
+`tidyverse`, `knitr`, and Python 3. Install `jsonlite` if running the
+supplementary API extractor. Package loads belong in the report setup chunk.
+Render from a fresh R session using saved inputs:
 
 ```sh
 quarto render
@@ -66,6 +72,7 @@ figures/ and full results in data/clean/analysis_results.csv.
 - R/combine_data.R: team/league combination; R/analysis.R: intervals/tests.
 - R/graphics.R: plots and PNG exports; R/export_diagnostics.R: audit evidence.
 - R/run_pipeline.R: processing order; R/report_tables.R: display tables.
+- R/clean_mlb_api.R: optional cleaner for the saved official MLB API payload.
 - docs/report-style.docx: Word layout reference.
 - R/summarise_premier_league.R: optional personal checking workflow.
 - data/raw/: originals; data/clean/: reproducible derived files.
@@ -96,4 +103,4 @@ The additional raw preview/join evidence brings Word to four pages. Length
 approval or additional editing is needed before submission; no permission
 has been assumed. HTML retains its TOC; Word uses the preferred compact
 layout without one. Source verification and complete AI records remain
-with the group. No commit or push was performed.
+with the group.
