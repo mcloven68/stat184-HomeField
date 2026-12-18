@@ -3,10 +3,20 @@
 See [the shared log instructions](../ai-log.md). Number each conversation
 sequentially and copy the entry template for additional conversations.
 
-Project planning and the latest data-cleaning conversation are summarized
-below; add share links when available.
+## Conversation 1 - Project outline and MLB data sources
 
-### Conversation 3 - Clean MLB standings data
+- Link: [Full conversation transcript](transcripts/harsha-conversation-1.md)
+- Tool: Claude
+- Date: 2026-12-03 to 2026-12-10 (transcript prepared 2026-12-18)
+- Group member(s) who used it: Harsha Seeram
+- What we asked for: A project outline, advice on ties, credible team-level
+  MLB data sources, and help putting the data on the correct Git branch.
+- What we used, changed or rejected, and why: Used the project outline and
+  MLB data-source suggestions with the professor's approval. Did the MLB
+  analysis independently; tie guidance was not needed because MLB has no ties.
+  Used the Git instructions to put the data on `Harsha-Branch`.
+
+## Conversation 3 - Clean MLB standings data
 
 - Link: Not available for this API session; no shareable transcript link was
   provided by the environment.
@@ -22,9 +32,7 @@ below; add share links when available.
   uniqueness and consistency against overall records. Kept the supplied input
   unchanged and documented that its original source was not provided.
 
-## Entry template (copy for each additional conversation)
-
-### Conversation 4 - MLB data source and commit
+## Conversation 4 - MLB data source and commit
 
 - Link: Not available for this API session; no shareable transcript link was
   provided by the environment.
@@ -40,17 +48,7 @@ below; add share links when available.
   `origin/Harsha-Branch`. No code or data changes were made in this
   conversation.
 
-### Conversation N - Title
-
-Link: TODO add share link or saved transcript
-Tool: Claude
-Date: 2026-12-03 to 2026-12-10
-Group member(s) who used it: Harsha Seeram
-What we asked for: A project outline, how to handle ties, and links to MLB team data.
-What we used, changed or rejected, and why: Used the outline and code ideas, which the professor approved. Used the data links to find 2026 MLB team stats. Skipped the tie advice because MLB has no ties. I am doing the data collection and analysis myself.
-
-
-### Conversation N - Title
+## Entry template (copy for each additional conversation)
 
 - Link:
 - Tool:
