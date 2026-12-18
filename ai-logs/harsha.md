@@ -24,6 +24,22 @@ below; add share links when available.
 
 ## Entry template (copy for each additional conversation)
 
+### Conversation 4 - MLB data source and commit
+
+- Link: Not available for this API session; no shareable transcript link was
+  provided by the environment.
+- Tool: Copilot SDK in VS Code
+- Date: 2026-12-18
+- Group member(s) who used it: Harsha Seeram
+- What we asked for: How to commit the MLB standings source and CSV, and
+  whether the commit was on the correct branch.
+- What we used, changed or rejected, and why: Clarified that the MLB standings
+  URL is a webpage and Git commits the local CSV, not the URL. Checked the
+  repository and confirmed `data/clean/mlb_home_away_records_2026.csv` was
+  already committed in `8bf9ef2` on `Harsha-Branch`, which was up to date with
+  `origin/Harsha-Branch`. No code or data changes were made in this
+  conversation.
+
 ### Conversation N - Title
 
 Link: TODO add share link or saved transcript
