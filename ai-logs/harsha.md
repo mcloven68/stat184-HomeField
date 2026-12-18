@@ -3,6 +3,10 @@
 See [the shared log instructions](../ai-log.md). Number each conversation
 sequentially and copy the entry template for additional conversations.
 
+## Combined transcript
+
+- Link: [All four AI conversations](transcripts/harsha-all-conversations.md)
+
 ## Conversation 1 - Project outline and MLB data sources
 
 - Link: [Full Claude conversation transcript](transcripts/harsha-claude-full-transcript.md)
@@ -31,8 +35,7 @@ sequentially and copy the entry template for additional conversations.
 
 ## Conversation 3 - Clean MLB standings data
 
-- Link: Not available for this API session; no shareable transcript link was
-  provided by the environment.
+- Link: [Full Copilot conversation transcript](transcripts/harsha-copilot-clean-mlb-transcript.md)
 - Tool: Copilot SDK in VS Code
 - Date: 2026-12-10
 - Group member(s) who used it: Harsha Seeram
