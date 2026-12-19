@@ -5,8 +5,9 @@ sequentially and copy the entry template for additional conversations.
 
 ## Conversation 1 — Project scaffold
 
-- Link: TODO — supply this conversation's share link; if unavailable, save
-  the prompts and responses and link that file.
+- Transcript: [Saved original prompts and responses](transcripts/ryan-codex-conversation.md).
+  The export records its coverage cutoff; later project conversations must also
+  be retained if used.
 - Tool: OpenAI Codex
 - Date: 2026-12-03
 - Group member(s) who used it: Ryan Loven

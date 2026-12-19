@@ -101,5 +101,7 @@ figures/team_home_win_percentages.png is the complete supplementary chart.
 Word is now three pages, verified in Word after the final render. Title and
 vertical margins were compacted; body text size is unchanged. Two tables,
 three figures and visible checks remain. HTML has a TOC; Word uses the
-preferred short layout without one. Complete source terms/dates, AI records,
-and final group review remain pending. No commit/push performed.
+preferred short layout without one. Published source terms are documented;
+unresolved sharing permissions, unrecorded retrieval dates, complete AI
+accounting and final group review remain outstanding. Consult
+docs/project-checklist.md before submission.

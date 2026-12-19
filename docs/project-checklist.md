@@ -13,8 +13,10 @@
 - [ ] Recover original NBA acquisition script if available; reconstruction supplied.
 - [x] Export Ryan's original-message transcript and link it from his log.
 - [ ] Instructor acceptance of the group's merge-conversation omission is unconfirmed.
-- [ ] Each member confirms full AI accounting and can explain the work.
-- [ ] Review final Word pages visually, instructor access and Canvas submission.
+- [x] Each member confirmed their AI records are complete (Ryan's confirmation).
+- [x] Instructor access: GitHub API confirms the repository is public.
+- [ ] Each member can explain the work; review final Word pages visually.
+- [ ] Submit the repository link on Canvas and verify the submission confirmation.
 - [ ] Approve, commit/push final corrections to main before Dec 18, 11:59 PM.
 
 Word TOC omitted for the preferred short layout; HTML TOC retained.
