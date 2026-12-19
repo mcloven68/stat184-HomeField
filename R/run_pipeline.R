@@ -6,6 +6,7 @@ diagnostic_output <- capture.output({
   source("R/clean_nfl.R")
   source("R/clean_nba.R")
   source("R/clean_mlb.R")
+  source("R/verify_mlb.R")
   source("R/combine_data.R")
   source("R/analysis.R")
   source("R/graphics.R")

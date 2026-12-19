@@ -1,7 +1,7 @@
 # Builds report figures and saves full-size copies for separate inspection
-# Run analysis.R first. MLB labels explicitly indicate unverified provenance.
+# Run analysis.R first; saved MLB records are checked in verify_mlb.R.
 dir.create("figures", showWarnings = FALSE)
-league_order <- c("NFL", "NBA", "Premier League", "MLB (provisional)")
+league_order <- c("NFL", "NBA", "Premier League", "MLB")
 theme_home <- function() {
   theme_minimal(base_size = 10) +
     theme(text = element_text(color = "#262626"),
@@ -14,10 +14,10 @@ theme_home <- function() {
 }
 plot_teams <- team_summary |>
   mutate(league = factor(if_else(sport == "MLB",
-    "MLB (provisional)", sport), levels = league_order))
+    "MLB", sport), levels = league_order))
 plot_leagues <- analysis_results |>
   mutate(league = factor(if_else(sport == "MLB",
-    "MLB (provisional)", sport), levels = league_order))
+    "MLB", sport), levels = league_order))
 
 # Team names remain readable in a separate full-size figure
 team_plot <- ggplot(plot_teams,
@@ -39,9 +39,8 @@ distribution_plot <- ggplot(plot_teams, aes(league, home_win_pct)) +
   labs(x = NULL, y = "Team home win rate") +
   theme_home()
 
-# Uses a data-derived title without presenting provisional MLB as established
-confirmed <- plot_leagues |> filter(sport != "MLB")
-leader <- confirmed$sport[which.max(confirmed$home_win_pct)]
+# Uses a data-derived title without presenting verified MLB as established
+leader <- plot_leagues$sport[which.max(plot_leagues$home_win_pct)]
 league_plot <- ggplot(plot_leagues, aes(home_win_pct, league)) +
   scale_y_discrete(limits = rev(league_order)) +
   geom_errorbar(aes(xmin = ci_low, xmax = ci_high), width = 0.15) +
@@ -52,7 +51,7 @@ league_plot <- ggplot(plot_leagues, aes(home_win_pct, league)) +
   scale_x_continuous(limits = c(0, 100),
                      labels = function(x) paste0(x, "%")) +
   labs(title = paste(leader, "has the highest home win rate"),
-       subtitle = "Among NBA, NFL and Premier League; MLB provisional",
+       subtitle = "Observed rates; bars show model-based 95% intervals",
        x = "Home wins (% of completed games)", y = NULL) +
   theme_home() +
   theme(plot.title = element_text(size = 11),

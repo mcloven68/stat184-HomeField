@@ -1,21 +1,20 @@
-# Final review checklist (final PDF governs)
+# Final submission checklist
 
-- [x] Selected periods: NFL 2025; NBA/EPL 2025/26; provisional MLB 2026.
-- [x] Working cleaning, shared repeated function calls, checked joins.
-- [x] Combined team/league summaries, intervals/tests, three figure designs.
-- [ ] Independently verify MLB source/season and replace provisional labels.
-- [ ] Complete all source acquisition details and redistribution terms.
-- [x] Remove redundant MLB copies after comparing bytes/records; retain raw original.
-- [x] Audit saved NBA exclusions/status and explain neutral-site comparability.
-- [ ] Verify original data sources, including NBA event classification provenance.
-- [ ] Complete every member's full AI conversation links/transcripts.
-- [ ] Each member reviews code and interpretations and can explain them.
-- [ ] Current canonical report is four pages after added evidence; resolve length.
-- [x] Regenerate canonical report.docx and remove obsolete review copy.
-- [ ] Clean-session HTML/Word rendering, inspect figures, fix crossrefs.
-- [ ] Commit/push report, outputs, data, figures and code before final deadline.
-- [ ] Check contribution minimum: three meaningful commits on two days each.
-- [ ] Verify instructor access and submit repository link on Canvas.
+- [x] Clear question, periods, descriptive results and conclusion.
+- [x] Shared functions, >=3 wrangling operations and checked joins.
+- [x] All 30 MLB saved records match 2026 API home/away/overall counts.
+- [x] Manual website/Excel/CSV source method documented.
+- [x] Two required tables and three figures with captions/references/alt text.
+- [x] Exact intervals/tests, Holm adjustment, denominators and limitations.
+- [x] Canonical HTML/Word regenerated; Word verified as three pages.
+- [x] Latest Harsha records merged; Blake PDF present; all have multiple-day commits.
+- [x] Document collection methods, published licenses/terms and honest date evidence.
+- [ ] Confirm unresolved data-sharing rights with instructor; recover dates if known.
+- [ ] Recover original NBA acquisition script if available; reconstruction supplied.
+- [x] Export Ryan's original-message transcript and link it from his log.
+- [ ] Instructor acceptance of the group's merge-conversation omission is unconfirmed.
+- [ ] Each member confirms full AI accounting and can explain the work.
+- [ ] Review final Word pages visually, instructor access and Canvas submission.
+- [ ] Approve, commit/push final corrections to main before Dec 18, 11:59 PM.
 
-Progress deadline was December 11; final deadline December 18, 11:59 PM.
-The final PDF replaces earlier reflection/scoring/deadline notes.
+Word TOC omitted for the preferred short layout; HTML TOC retained.

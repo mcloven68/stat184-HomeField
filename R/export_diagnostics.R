@@ -1,5 +1,6 @@
 # Saves reproducible inspection evidence and package references
 capture.output({
+  print(mlb_verification)
   print(prem_row_counts)
   print(prem_missing_values)
   print(prem_validation_counts)

@@ -1,5 +1,5 @@
 # Calculates intervals for all-game home win probabilities and tests direction
-# Run combine_data.R first. MLB results remain provisional pending verification.
+# Run combine_data.R first. MLB records are verified against the saved API snapshot.
 analysis_results <- league_summary
 analysis_results$ci_low <- NA_real_
 analysis_results$ci_high <- NA_real_

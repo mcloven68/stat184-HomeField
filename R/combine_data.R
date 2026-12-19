@@ -6,7 +6,7 @@ nfl_summaries <- summarise_home_records(games_nfl)
 nba_summaries <- summarise_home_records(nba_games)
 prem_summaries <- summarise_home_records(games_premier_league)
 
-# Converts the provisional MLB standings to the same team-level columns
+# Converts the verified MLB standings to the same team-level columns
 # No individual baseball games are invented from team totals.
 mlb_team_summary <- mlb_standings_clean |>
   transmute(

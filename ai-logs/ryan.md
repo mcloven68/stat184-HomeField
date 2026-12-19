@@ -1,4 +1,4 @@
-﻿# Ryan Loven - AI use log
+# Ryan Loven - AI use log
 
 See [the shared log instructions](../ai-log.md). Number each conversation
 sequentially and copy the entry template for additional conversations.
@@ -124,3 +124,18 @@ explanations. Audited six NBA exclusions against saved schedule, added
 validation/export. Re-rendered outputs and preserved statistical results.
 Canonical Word now exists; added evidence gives four pages, still pending
 length resolution. No commits/pushes or teammates' log edits performed.
+
+Follow-up: Authorized fixes directly on main. Codex added reproducible saved
+MLB record verification, documented manual Excel collection, corrected AI
+disclosure and labels, removed redundant/unused code and data, supplied a
+clearly labeled reconstructed NBA acquisition script, and rerendered reports.
+Word verified as three pages after compact title/margins; body text unchanged.
+Underlying statistical values preserved. Missing AI/source details not invented.
+No commit or push in this pass; full conversation link/transcript still needed.
+
+
+Export note (2026-12-18): Exported original user/visible-assistant messages
+from the local session history, including inherited history. The file records
+the export cutoff; later project discussion must be added in a later export.
+No reconstructed or paraphrased messages were substituted. Tool payloads,
+private reasoning and system/developer instructions are excluded.

@@ -1,23 +1,37 @@
-# Fixes for group review before any commit/push
+# Main-branch fixes for review
 
-- Replaced the stale report.docx with current source output; lock resolved.
-- Removed report-simple.docx; only canonical report source/HTML/Word remain.
-- Replaced corrupted question-mark separators with plain English.
-- Added a compact raw EPL preview to Data and a visible left_join example.
-- Clarified final-score missingness policy and its exclusion count.
-- Added pre-filter NBA assertions for unique keys, complete schedule matches,
-  completed status and available scores, before rows can disappear in filters.
-- Exported six excluded NBA fixtures in data/clean/nba_excluded_games.csv.
-  Saved schedule flags all six as neutral-site (London, Berlin, Mexico City
-  and three Las Vegas fixtures). The Las Vegas final is excluded regardless
-  of its source regular-season label. These checks do not verify provenance.
-- Re-rendered Word/HTML successfully; statistical results CSV unchanged.
-- Word restored canonical output and proper tables, but extra required
-  preview/join/check evidence gives four pages. This is still outside the
-  stated limit; approval or further content/layout choices are required.
-  Tried Word TOC; omitted it to preserve the preferred compact layout. HTML
-  TOC remains. Body text was not shrunk to force the page count.
+- Added R/verify_mlb.R: all 30 manually exported team records agree with
+  saved API overall/home/away splits and year 2026; unique name mapping
+  includes Diamondbacks/D-backs. Audit saved to data/clean/mlb_verification.csv.
+- Recorded the confirmed website -> Excel -> CSV collection method and original
+  MLB URL; removed outdated unsupported-source/provisional result labels.
+- Corrected report AI section for Blake/Harsha; did not invent missing records.
+- Added protected R/download_nba.R reconstructing Blake's documented method;
+  original acquisition code/dates have not been recovered. It is not executed
+  during report rendering and refuses to overwrite saved raw snapshots.
+- Removed unused demonstration objects/unused statistical display-table object.
+- Removed redundant MLB home/away copy after record comparison. Distinct raw
+  JSON/API standings extract retained as verification evidence.
+- Regenerated report.docx/report.html, all plots and diagnostics on main.
+- Word verified: three pages, two native tables. Compact title and 0.5-inch
+  vertical margins; body text size unchanged. Three report figures remain.
+- Exact CSV values, tests, intervals and Holm adjustments unchanged.
 
-Group tasks left untouched: source/terms verification, full AI conversation
-records, individual contributions, access and submission. Teammates' AI logs
-were not changed. No commits or pushes were made.
+Remaining group actions: confirm source collection dates/underlying data terms,
+complete Ryan's conversation link/transcript and Aman's Copilot merge record,
+confirm all AI use accounted for, review outputs, verify access and submit.
+Full Word-page visual review remains with the group; structural/page checks
+were performed. No commit or push was made.
+
+
+## Source/transcript follow-up
+
+- Researched primary-source license/terms pages and completed the source register
+  and README links, attribution and date evidence without inventing timestamps.
+- Saved Ryan's original user/visible-assistant messages from paginated local
+  history to ai-logs/transcripts/ryan-codex-conversation.md and linked the log.
+- Clarified NBA compilation licensing versus upstream rights; instructor
+  confirmation about unresolved data sharing remains necessary.
+- Per user direction, no Aman merge transcript was added. This is a group
+  exception decision, not a claim of full all-conversation rubric compliance.
+- Conclusion now explicitly includes MLB in the significant home/away results.

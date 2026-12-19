@@ -20,6 +20,7 @@ execute:
 #| label: setup
 library(tidyverse)
 library(knitr)
+library(jsonlite)
 source("R/functions.R")
 source("R/run_pipeline.R")
 source("R/report_tables.R")
@@ -34,13 +35,12 @@ test home versus away wins; results describe association, not causation.
 
 # Data
 
-Periods/sources: NFL 2025 (Aman's nflreadr download), NBA 2025/26
-(supplied hoopR/ESPN-attributed files), EPL 2025/26 (Ryan's DataHub CSV),
-and reported MLB 2026 standings. **MLB's exact source/season is unverified;
-its findings remain provisional.** The saved official MLB Stats API snapshot
-is supplementary and is not used in the analysis, which requires the supplied
-file's home/away records. Acquisition details and terms remain pending in the
-source notes.
+Periods: NFL 2025, NBA/EPL 2025/26, MLB 2026. Sources are nflreadr schedules,
+hoopR/ESPN-attributed NBA files, DataHub/Football-Data.co.uk EPL results,
+and MLB.com standings. Harsha copied MLB's webpage into Excel and exported
+CSV; all `r nrow(mlb_verification)` teams' overall/home/away records match
+the saved 2026 MLB API snapshot. The source register links published licenses/terms and identifies
+unrecorded retrieval dates. Sharing rights require instructor confirmation.
 
 Raw dimensions (rows by columns): NFL `r nrow(nfl)` by `r ncol(nfl)`;
 NBA box `r nrow(nba_box_raw)` by `r ncol(nba_box_raw)` and schedule
@@ -65,15 +65,14 @@ head(prem_raw |> select(Date, HomeTeam, FTR), 1)
 # Wrangling
 
 We filter regular-season NBA home rows to avoid double counting, rename
-fields and derive outcomes:
+fields and derive home/away/draw flags (ties stay in denominators):
 
 ```{r}
 #| label: wrangle-example
-nba_home_check <- nba_box_raw |>
+nba_home_rows <- nba_box_raw |>
   filter(season_type == 2, team_id %in% 1:30,
          opponent_team_id %in% 1:30, team_home_away == "home")
-prem_check <- prem_selected |>
-  mutate(home_win = result == "H", draw = result == "D")
+
 ```
 
 NBA counts: `r nrow(nba_box_raw)` raw, then `r nrow(nba_regular)` regular
@@ -93,10 +92,11 @@ Our function summarizes outcomes, then joins home/away records. Example:
 
 ```{r}
 #| label: summarize-and-check
-nfl_check <- summarise_home_records(games_nfl)
-prem_summary_check <- summarise_home_records(games_premier_league)
-prem_join_check <- left_join(prem_summary_check$home_summary,
-  prem_summary_check$away_summary, by = c("sport", "season", "team"))
+nfl_summaries <- summarise_home_records(games_nfl)
+prem_summaries <- summarise_home_records(games_premier_league)
+prem_joined <- left_join(prem_summaries$home_summary,
+  prem_summaries$away_summary, by = c("sport", "season", "team"))
+stopifnot(nrow(prem_joined) == nrow(prem_summaries$home_summary))
 ```
 
 Home/away/joined team counts are NFL
@@ -114,7 +114,7 @@ head(team_summary |> select(sport, team, home_games, home_wins), 1)
 # Exploring
 
 @tbl-summary separates the league rate (total home wins / total home games)
-from the median/IQR across teams. pp means percentage points; MLB* is provisional.
+from the median/IQR across teams. pp means percentage points; All rates include draws.
 
 ```{r}
 #| label: tbl-summary
@@ -129,7 +129,7 @@ more. We retain legitimate extremes rather than treating them as errors.
 
 ```{r}
 #| label: fig-distribution
-#| fig-cap: "Team-rate distributions. Sources: saved league inputs; MLB provisional."
+#| fig-cap: "Team-rate distributions. Sources: saved league inputs."
 #| fig-alt: "Boxplots and individual points compare team home win percentages across the four leagues."
 #| fig-width: 7
 #| fig-height: 1.8
@@ -152,8 +152,7 @@ test <- binom.test(league$home_wins, league$decisive_games,
 
 Decisive n: `r paste(paste(analysis_results$sport, analysis_results$decisive_games), collapse = "; ")`.
 Holm p: `r paste(paste(analysis_results$sport, ifelse(analysis_results$p_holm < 0.001, "<0.001", sprintf("%.3f", analysis_results$p_holm))), collapse = "; ")`.
-NBA/EPL meet the 0.05 threshold; NFL is inconclusive. MLB meets it
-provisionally. EPL can be below 50% yet have more home wins because draws occupy
+NBA, EPL and MLB meet the 0.05 threshold; NFL is inconclusive. EPL can be below 50% yet have more home wins because draws occupy
 `r round(league$draw_pct, 1)`% of all games. Intervals appear in @fig-leagues;
 we have not tested differences between sports.
 
@@ -165,7 +164,7 @@ is retained separately. Team quality and schedules also influence these extremes
 
 ```{r}
 #| label: fig-teams
-#| fig-cap: "Selected lowest/highest home rates. Sources: saved inputs; MLB provisional."
+#| fig-cap: "Selected lowest/highest home rates. Sources: saved inputs."
 #| fig-alt: "One lowest and highest home-rate team per league, selected with alphabetical tie-breaking."
 #| fig-width: 7
 #| fig-height: 2.2
@@ -177,8 +176,8 @@ The ranking is descriptive, not a between-sport test.
 
 ```{r}
 #| label: fig-leagues
-#| fig-cap: "League home rates with exact 95% intervals. Sources: saved inputs; MLB provisional."
-#| fig-alt: "NBA has the highest observed home win rate; MLB is marked provisional."
+#| fig-cap: "League home rates with exact 95% intervals. Sources: saved inputs."
+#| fig-alt: "NBA has the highest observed home win rate."
 #| fig-width: 7
 #| fig-height: 1.9
 league_plot
@@ -189,29 +188,29 @@ league_plot
 **Final result:** NBA had the highest observed home win percentage
 (`r round(analysis_results$home_win_pct[analysis_results$sport == "NBA"], 1)`%),
 followed by NFL (`r round(analysis_results$home_win_pct[analysis_results$sport == "NFL"], 1)`%),
-provisional MLB (`r round(analysis_results$home_win_pct[analysis_results$sport == "MLB"], 1)`%)
+MLB (`r round(analysis_results$home_win_pct[analysis_results$sport == "MLB"], 1)`%)
 and EPL (`r round(analysis_results$home_win_pct[analysis_results$sport == "Premier League"], 1)`%).
-Team rates vary widely. NBA/EPL show adjusted home-winning evidence;
-NFL is inconclusive and MLB remains provisional. Draws help explain EPL's
-lower rate. Schedules, repeated teams, venue coverage and MLB provenance
-limit confidence. Next we would verify MLB and examine opponent strength.
+Team rates vary widely. NBA, EPL and MLB show adjusted home-winning evidence;
+NFL is inconclusive. Draws help explain EPL's
+lower rate. Schedules, repeated teams and unequal venue coverage
+limit confidence. Next we would examine opponent strength.
 We cannot conclude that playing at home caused these differences.
 
 # AI Use
 
-Ryan used Codex for code/report work; Aman's log records Claude Code NFL
-assistance; Harsha's records Claude planning and Copilot SDK cleaning and API
-extraction. Blake's disclosure is pending. Full conversations are recorded in
-[the per-member AI logs](ai-logs/).
+Ryan used Codex for code/report work; Aman used Claude/Copilot for NFL and
+merging; Blake used Claude feedback; Harsha used Claude/Copilot for planning,
+data and Git guidance. Their records are in [ai-logs](ai-logs/).
+Ryan's original-message transcript is saved there.
 
 # References
 
 DataHub/Football-Data.co.uk, *EPL results* (<https://datahub.io/football/english-premier-league>);
 nflverse, *nflreadr schedules* (<https://nflreadr.nflverse.com/>);
 SportsDataverse, *hoopR*, proposed NBA source (<https://hoopr.sportsdataverse.org/>);
-MLB, reported standings used in the analysis (URL/season pending); MLB Stats
-API, supplementary 2026 standings snapshot (details in `data/raw/README.md`).
+MLB, *2026 standings* (<https://www.mlb.com/standings/>), manually exported
+and checked against the saved 2026 API snapshot (source notes).
 R Core Team (2026), *R*;
 Wickham et al. (2019), *Welcome to the tidyverse*, JOSS 4(43), 1686;
-Xie (2026), *knitr*. Full package citations and unresolved source/terms details
+Xie (2026), *knitr*. Full package citations and provider terms
 are in the repository documentation; adapted-code sources need confirmation.

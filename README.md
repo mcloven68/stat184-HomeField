@@ -8,7 +8,8 @@ STAT 184 Section 004, Fall 2026. Aman Agrawal (NFL/combination), Ryan Loven
 
 How did team and league home win percentages vary, and were home wins more
 likely than away wins? NFL 2025; NBA/Premier League 2025/26; MLB 2026.
-MLB source/season is **provisional** pending the exact MLB.com source.
+Harsha manually exported MLB standings via Excel; saved 2026 API records
+match all 30 teams (R/verify_mlb.R).
 Home win percentage uses all completed home games, including draws/ties.
 No causal effect of venue or fans is established.
 
@@ -19,7 +20,7 @@ No causal effect of venue or fans is established.
 3. Filter eligible games, rename columns and derive outcome flags.
 4. Call summarise_home_records() on each game-level sport. Check home/away
    summary keys, unmatched teams and row counts before/after joins.
-5. Align provisional MLB standings with team-level records; bind team tables.
+5. Align verified MLB standings with team-level records; bind team tables.
 6. Calculate league rates as total home wins / total eligible games;
    describe team distributions with medians/IQRs.
 7. Plot teams, distributions and league rates. Use all-game exact binomial
@@ -28,31 +29,27 @@ No causal effect of venue or fans is established.
 8. Write interpretations and limitations, review figures/pagination, complete
    sources and AI records, and render HTML/Word before submission.
 
-## Data sources
+## Data sources and terms
 
-Actual file-level provenance and pending verification are recorded in
-[data/raw/README.md](data/raw/README.md). Candidate providers:
+Full file-level methods/date evidence are in [data/raw/README.md](data/raw/README.md).
+Original download times were not recorded; the register clearly distinguishes
+first repository evidence from actual retrieval dates.
 
-- Premier League: https://datahub.io/football/english-premier-league ; page
-  lists ODC-PDDL, confirm terms for saved resource.
-- NFL: nflreadr schedules, acquisition in R/download_nfl.R; underlying data
-  terms/retrieval date pending.
-- NBA: proposed hoopR/ESPN box and schedule inputs; original acquisition code,
-  retrieval details and underlying data terms pending.
-- MLB analysis input: the supplied team-level CSV, reported as MLB.com data;
-  exact URL, season and terms pending.
-- MLB supplementary input: the official Stats API JSON snapshot. Its URL,
-  retrieval date, and stated copyright notice are recorded in
-  [data/raw/README.md](data/raw/README.md); it is not used in the analysis.
+| Data | Provider/source | Published license or terms |
+|---|---|---|
+| EPL 2025/26 | [DataHub / Football-Data.co.uk](https://datahub.io/football/english-premier-league) | Resource labeled ODC-PDDL-1.0 |
+| NFL 2025 | [nflverse schedules / Lee Sharpe](https://nflreadr.nflverse.com/reference/load_schedules.html) | [nflverse CC BY 4.0 policy](https://github.com/nflverse) |
+| NBA 2025/26 | [hoopR / SportsDataverse, upstream ESPN](https://hoopr.sportsdataverse.org/) | [Compilation CC BY 4.0; upstream terms separate](https://github.com/sportsdataverse/sportsdataverse-data/blob/main/DATA-USE.md) |
+| MLB 2026 | [MLB standings](https://www.mlb.com/standings/) and saved API snapshot | [Provider terms; no open-data license claimed](https://www.mlb.com/official-information/terms-of-use) |
 
-Do not represent these unresolved terms or MLB provenance as verified.
-The unchanged canonical MLB input is data/raw/mlb_standings_2026.csv.
+Harsha manually exported MLB through Excel. All 30 records match the saved
+2026 API payload. Source notes explain the reproducible comparison and reuse
+limitations. Instructor confirmation about unresolved sharing is still needed.
 
 ## Run and view
 
 Open `stat184-HomeField.Rproj` in RStudio or Posit Cloud. Install R, Quarto,
-`tidyverse`, `knitr`, and Python 3. Install `jsonlite` if running the
-supplementary API extractor. Package loads belong in the report setup chunk.
+`tidyverse`, `knitr`, `jsonlite`, and Python 3. Package loads belong in the report setup chunk.
 Render from a fresh R session using saved inputs:
 
 ```sh
@@ -72,7 +69,9 @@ figures/ and full results in data/clean/analysis_results.csv.
 - R/combine_data.R: team/league combination; R/analysis.R: intervals/tests.
 - R/graphics.R: plots and PNG exports; R/export_diagnostics.R: audit evidence.
 - R/run_pipeline.R: processing order; R/report_tables.R: display tables.
-- R/clean_mlb_api.R: optional cleaner for the saved official MLB API payload.
+- R/clean_mlb_api.R: optional supplementary standings extractor.
+- R/verify_mlb.R: compares the analysis CSV with saved API home/away splits.
+- R/download_nba.R: reconstruction of the method in Blake's log; not the recovered original.
 - docs/report-style.docx: Word layout reference.
 - R/summarise_premier_league.R: optional personal checking workflow.
 - data/raw/: originals; data/clean/: reproducible derived files.
@@ -99,8 +98,8 @@ See docs/project-checklist.md for remaining requirements and
 R/summarise_premier_league.R remains an optional personal checking script;
 figures/team_home_win_percentages.png is the complete supplementary chart.
 
-The additional raw preview/join evidence brings Word to four pages. Length
-approval or additional editing is needed before submission; no permission
-has been assumed. HTML retains its TOC; Word uses the preferred compact
-layout without one. Source verification and complete AI records remain
-with the group.
+Word is now three pages, verified in Word after the final render. Title and
+vertical margins were compacted; body text size is unchanged. Two tables,
+three figures and visible checks remain. HTML has a TOC; Word uses the
+preferred short layout without one. Complete source terms/dates, AI records,
+and final group review remain pending. No commit/push performed.

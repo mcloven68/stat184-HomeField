@@ -1,3 +1,34 @@
+                    team  api_team season overall_match home_match away_match
+1      Milwaukee Brewers   Brewers   2026          TRUE       TRUE       TRUE
+2    Los Angeles Dodgers   Dodgers   2026          TRUE       TRUE       TRUE
+3         Tampa Bay Rays      Rays   2026          TRUE       TRUE       TRUE
+4         Atlanta Braves    Braves   2026          TRUE       TRUE       TRUE
+5       New York Yankees   Yankees   2026          TRUE       TRUE       TRUE
+6       San Diego Padres    Padres   2026          TRUE       TRUE       TRUE
+7           Chicago Cubs      Cubs   2026          TRUE       TRUE       TRUE
+8  Philadelphia Phillies  Phillies   2026          TRUE       TRUE       TRUE
+9         Boston Red Sox   Red Sox   2026          TRUE       TRUE       TRUE
+10  Arizona Diamondbacks   D-backs   2026          TRUE       TRUE       TRUE
+11   Cleveland Guardians Guardians   2026          TRUE       TRUE       TRUE
+12     Chicago White Sox White Sox   2026          TRUE       TRUE       TRUE
+13    Pittsburgh Pirates   Pirates   2026          TRUE       TRUE       TRUE
+14        Houston Astros    Astros   2026          TRUE       TRUE       TRUE
+15         Miami Marlins   Marlins   2026          TRUE       TRUE       TRUE
+16         Texas Rangers   Rangers   2026          TRUE       TRUE       TRUE
+17     Baltimore Orioles   Orioles   2026          TRUE       TRUE       TRUE
+18     Toronto Blue Jays Blue Jays   2026          TRUE       TRUE       TRUE
+19  Washington Nationals Nationals   2026          TRUE       TRUE       TRUE
+20       Minnesota Twins     Twins   2026          TRUE       TRUE       TRUE
+21   St. Louis Cardinals Cardinals   2026          TRUE       TRUE       TRUE
+22        Detroit Tigers    Tigers   2026          TRUE       TRUE       TRUE
+23      Seattle Mariners  Mariners   2026          TRUE       TRUE       TRUE
+24       Cincinnati Reds      Reds   2026          TRUE       TRUE       TRUE
+25         New York Mets      Mets   2026          TRUE       TRUE       TRUE
+26    Kansas City Royals    Royals   2026          TRUE       TRUE       TRUE
+27  San Francisco Giants    Giants   2026          TRUE       TRUE       TRUE
+28             Athletics Athletics   2026          TRUE       TRUE       TRUE
+29    Los Angeles Angels    Angels   2026          TRUE       TRUE       TRUE
+30      Colorado Rockies   Rockies   2026          TRUE       TRUE       TRUE
 # A tibble: 3 x 2
   stage            games
   <chr>            <int>
